@@ -1,4 +1,12 @@
+
 import axios from "axios";
-const api=axios.create({baseURL:import.meta.env.VITE_API_URL||"http://localhost:8081/api"});
-api.interceptors.request.use(c=>{const u=JSON.parse(localStorage.getItem("healthlinkUser")||"null"); if(u?.token)c.headers.Authorization=`Bearer ${u.token}`; return c;});
+
+const api = axios.create({
+  baseURL: "https://healthlink-backend-1oyl.onrender.com/api",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  timeout: 30000,
+});
+
 export default api;
